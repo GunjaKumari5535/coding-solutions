@@ -69,16 +69,15 @@ Output:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 271 ms (beats 89.20%)  
+**Runtime:** 247 ms (beats 81.16%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-09-15T06:34:39.162Z  
+**Submitted:** 2026-12-11T17:19:35.984Z  
 
 ```sql
 # Write your MySQL query statement below
-select 
-(select distinct emp.salary  SecondHighestSalary 
-from Employee emp 
-order by  salary desc limit 1,1) SecondHighestSalary;
+SELECT MAX(salary) AS SecondHighestSalary
+FROM Employee 
+WHERE salary <(SELECT MAX(salary) FROM Employee);
 ```
 
 ---
